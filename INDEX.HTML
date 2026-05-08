@@ -1,0 +1,835 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Instituto Universitario ENCIP</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#030305;--bg-light:#0a0a0f;--surface:rgba(255,255,255,0.04);--surface-hover:rgba(255,255,255,0.08);--border:rgba(255,255,255,0.08);--border-hover:rgba(255,255,255,0.18);--text:#f0f0f5;--text-dim:#8a8a9a;--accent-red:#ff2a2a;--accent-blue:#00d4ff;--accent-purple:#b829dd;--glow-red:0 0 20px rgba(255,42,42,0.35),0 0 60px rgba(255,42,42,0.15);--glow-blue:0 0 20px rgba(0,212,255,0.35),0 0 60px rgba(0,212,255,0.15);--radius:16px;--radius-sm:10px;--transition:all .35s cubic-bezier(.4,0,.2,1)}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);line-height:1.6;overflow-x:hidden}
+::selection{background:var(--accent-red);color:#fff}
+::-webkit-scrollbar{width:8px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:linear-gradient(180deg,var(--accent-red),var(--accent-blue));border-radius:4px}
+h1,h2,h3,h4,h5,h6{font-family:'Orbitron',sans-serif;font-weight:700;letter-spacing:.02em}
+.glow-text-red{text-shadow:var(--glow-red)}
+.glow-text-blue{text-shadow:var(--glow-blue)}
+nav{position:fixed;top:0;left:0;width:100%;z-index:1000;padding:1rem 2rem;background:linear-gradient(180deg,rgba(3,3,5,.9),transparent);backdrop-filter:blur(12px);display:flex;justify-content:space-between;align-items:center;transition:var(--transition)}
+nav.scrolled{background:rgba(3,3,5,.95);box-shadow:0 4px 30px rgba(0,0,0,.5)}
+.logo{font-family:'Orbitron',sans-serif;font-size:1.4rem;font-weight:900;background:linear-gradient(90deg,var(--accent-red),var(--accent-blue));-webkit-background-clip:text;-webkit-text-fill-color:transparent;cursor:pointer;user-select:none}
+.nav-links{display:flex;gap:2rem;list-style:none;align-items:center}
+.nav-links a{color:var(--text-dim);text-decoration:none;font-size:.9rem;font-weight:500;position:relative;transition:var(--transition)}
+.nav-links a::after{content:'';position:absolute;bottom:-4px;left:0;width:0;height:2px;background:linear-gradient(90deg,var(--accent-red),var(--accent-blue));transition:var(--transition)}
+.nav-links a:hover{color:var(--text)}.nav-links a:hover::after{width:100%}
+.nav-cta{padding:.55rem 1.4rem;border-radius:50px;background:linear-gradient(135deg,var(--accent-red),var(--accent-purple));color:#fff;font-weight:600;font-size:.85rem;text-decoration:none;box-shadow:0 4px 20px rgba(255,42,42,.3);transition:var(--transition)}
+.nav-cta:hover{transform:translateY(-2px);box-shadow:0 8px 30px rgba(255,42,42,.5)}
+.menu-toggle{display:none;background:none;border:none;color:var(--text);font-size:1.5rem;cursor:pointer}
+.video-bg{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;z-index:0;pointer-events:none}
+.video-overlay{position:absolute;top:0;left:0;width:100%;height:100%;background:linear-gradient(180deg,rgba(3,3,5,.7) 0%,rgba(3,3,5,.85) 60%,var(--bg) 100%);z-index:1}
+section{position:relative;padding:6rem 2rem;overflow:hidden}
+.container{max-width:1200px;margin:0 auto;position:relative;z-index:2}
+.section-header{text-align:center;margin-bottom:3.5rem}
+.section-header h2{font-size:clamp(1.8rem,4vw,2.8rem);margin-bottom:.8rem;background:linear-gradient(90deg,#fff,var(--text-dim));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.section-header p{color:var(--text-dim);font-size:1.05rem;max-width:600px;margin:0 auto}
+#hero{min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;padding-top:5rem}
+#hero .container{z-index:2}
+.hero-badge{display:inline-block;padding:.4rem 1.2rem;border-radius:50px;background:var(--surface);border:1px solid var(--border);color:var(--accent-blue);font-size:.8rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;margin-bottom:1.5rem;animation:fadeInDown 1s ease both}
+.hero-title{font-size:clamp(2.5rem,6vw,4.5rem);font-weight:900;line-height:1.1;margin-bottom:1.2rem;animation:fadeInUp 1s .2s ease both}
+.hero-title span{background:linear-gradient(135deg,var(--accent-red),var(--accent-blue));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.hero-sub{font-size:clamp(1rem,2vw,1.25rem);color:var(--text-dim);max-width:650px;margin:0 auto 2.5rem;animation:fadeInUp 1s .4s ease both}
+.hero-buttons{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;animation:fadeInUp 1s .6s ease both}
+.btn{padding:.9rem 2.2rem;border-radius:50px;font-weight:600;font-size:.95rem;text-decoration:none;transition:var(--transition);cursor:pointer;border:none;display:inline-flex;align-items:center;gap:.5rem}
+.btn-primary{background:linear-gradient(135deg,var(--accent-red),var(--accent-purple));color:#fff;box-shadow:0 4px 25px rgba(255,42,42,.35)}
+.btn-primary:hover{transform:translateY(-3px);box-shadow:0 10px 40px rgba(255,42,42,.55)}
+.btn-secondary{background:var(--surface);color:var(--text);border:1px solid var(--border);backdrop-filter:blur(10px)}
+.btn-secondary:hover{background:var(--surface-hover);border-color:var(--border-hover);transform:translateY(-3px)}
+#stats{padding:4rem 2rem;background:var(--bg-light)}
+.stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:2rem}
+.stat-card{text-align:center;padding:2rem;border-radius:var(--radius);background:var(--surface);border:1px solid var(--border);backdrop-filter:blur(10px);transition:var(--transition);opacity:0;transform:translateY(30px)}
+.stat-card.visible{opacity:1;transform:translateY(0)}
+.stat-card:hover{border-color:var(--border-hover);transform:translateY(-5px)}
+.stat-number{font-family:'Orbitron',sans-serif;font-size:2.5rem;font-weight:900;background:linear-gradient(135deg,var(--accent-red),var(--accent-blue));-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:.5rem}
+.stat-label{color:var(--text-dim);font-size:.9rem;text-transform:uppercase;letter-spacing:.05em}
+#programas{background:var(--bg)}
+.program-filters{display:flex;gap:.6rem;justify-content:center;flex-wrap:wrap;margin-bottom:2.5rem}
+.filter-btn{padding:.55rem 1.3rem;border-radius:50px;border:1px solid var(--border);background:transparent;color:var(--text-dim);font-size:.85rem;font-weight:500;cursor:pointer;transition:var(--transition)}
+.filter-btn:hover,.filter-btn.active{background:linear-gradient(135deg,var(--accent-red),var(--accent-purple));color:#fff;border-color:transparent;box-shadow:0 4px 15px rgba(255,42,42,.25)}
+.program-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1.5rem}
+.program-card{position:relative;padding:1.8rem;border-radius:var(--radius);background:var(--surface);border:1px solid var(--border);backdrop-filter:blur(12px);transition:var(--transition);transform-style:preserve-3d;perspective:1000px;opacity:0;transform:translateY(40px) rotateX(5deg)}
+.program-card.visible{opacity:1;transform:translateY(0) rotateX(0)}
+.program-card:hover{border-color:var(--border-hover);box-shadow:0 20px 60px rgba(0,0,0,.5),inset 0 0 0 1px rgba(255,255,255,.05);transform:translateY(-8px) rotateX(2deg)}
+.program-card .cat-tag{display:inline-block;padding:.25rem .8rem;border-radius:50px;background:rgba(0,212,255,.1);color:var(--accent-blue);font-size:.72rem;font-weight:600;text-transform:uppercase;letter-spacing:.05em;margin-bottom:.8rem}
+.program-card h3{font-size:1.15rem;margin-bottom:.5rem;color:var(--text)}
+.program-card p{font-size:.9rem;color:var(--text-dim);margin-bottom:1.2rem;line-height:1.5}
+.program-card .meta{display:flex;justify-content:space-between;align-items:center;font-size:.8rem;color:var(--text-dim)}
+.program-card .select-btn{padding:.4rem 1rem;border-radius:50px;border:1px solid var(--border);background:transparent;color:var(--text);font-size:.8rem;cursor:pointer;transition:var(--transition)}
+.program-card .select-btn:hover,.program-card .select-btn.selected{background:var(--accent-blue);color:#000;border-color:var(--accent-blue);font-weight:600}
+#servicios{background:linear-gradient(180deg,var(--bg),var(--bg-light))}
+.servicios-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.5rem}
+.servicio-card{padding:2rem;border-radius:var(--radius);background:var(--surface);border:1px solid var(--border);text-align:center;transition:var(--transition);opacity:0;transform:scale(.95)}
+.servicio-card.visible{opacity:1;transform:scale(1)}
+.servicio-card:hover{border-color:var(--accent-blue);box-shadow:0 0 30px rgba(0,212,255,.1);transform:translateY(-5px)}
+.servicio-card .icon{font-size:2.5rem;margin-bottom:1rem;display:block}
+.servicio-card h3{font-size:1.1rem;margin-bottom:.6rem}
+.servicio-card p{font-size:.9rem;color:var(--text-dim)}
+#solicitud{background:var(--bg)}
+.solicitud-box{max-width:800px;margin:0 auto;padding:2.5rem;border-radius:var(--radius);background:var(--surface);border:1px solid var(--border);backdrop-filter:blur(16px)}
+.solicitud-box h3{font-size:1.3rem;margin-bottom:1.5rem;text-align:center;background:linear-gradient(90deg,var(--accent-red),var(--accent-blue));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.form-group{margin-bottom:1.2rem}
+.form-group label{display:block;font-size:.85rem;color:var(--text-dim);margin-bottom:.4rem;font-weight:500}
+.form-group input,.form-group select,.form-group textarea{width:100%;padding:.8rem 1rem;border-radius:var(--radius-sm);background:rgba(255,255,255,.04);border:1px solid var(--border);color:var(--text);font-family:inherit;font-size:.9rem;transition:var(--transition)}
+.form-group input:focus,.form-group select:focus,.form-group textarea:focus{outline:none;border-color:var(--accent-blue);box-shadow:0 0 0 3px rgba(0,212,255,.1)}
+.form-group textarea{resize:vertical;min-height:80px}
+.programas-seleccionados{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1rem;min-height:40px;padding:.5rem;border-radius:var(--radius-sm);background:rgba(255,255,255,.02);border:1px dashed var(--border)}
+.programas-seleccionados .chip{padding:.3rem .8rem;border-radius:50px;background:linear-gradient(135deg,var(--accent-red),var(--accent-purple));color:#fff;font-size:.75rem;font-weight:500;display:flex;align-items:center;gap:.4rem}
+.programas-seleccionados .chip button{background:none;border:none;color:#fff;cursor:pointer;font-size:.9rem;line-height:1}
+.preview-box{padding:1.2rem;border-radius:var(--radius-sm);background:rgba(0,0,0,.3);border:1px solid var(--border);font-family:monospace;font-size:.85rem;color:var(--text-dim);white-space:pre-wrap;margin-bottom:1.2rem;max-height:200px;overflow-y:auto}
+.action-buttons{display:flex;gap:1rem;flex-wrap:wrap;justify-content:center}
+.action-buttons .btn{font-size:.9rem;padding:.8rem 1.6rem}
+footer{padding:3rem 2rem;text-align:center;border-top:1px solid var(--border);background:var(--bg-light)}
+footer .logo{font-size:1.6rem;margin-bottom:1rem;display:inline-block}
+footer p{color:var(--text-dim);font-size:.9rem;margin-bottom:1rem}
+.social-links{display:flex;gap:1rem;justify-content:center;margin-bottom:1.5rem}
+.social-links a{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--surface);border:1px solid var(--border);color:var(--text);text-decoration:none;transition:var(--transition)}
+.social-links a:hover{background:linear-gradient(135deg,var(--accent-red),var(--accent-blue));color:#fff;border-color:transparent;transform:translateY(-3px)}
+.whatsapp-float{position:fixed;bottom:1.5rem;right:1.5rem;z-index:999;width:56px;height:56px;border-radius:50%;background:#25d366;color:#fff;font-size:1.6rem;display:flex;align-items:center;justify-content:center;text-decoration:none;box-shadow:0 4px 20px rgba(37,211,102,.4);transition:var(--transition)}
+.whatsapp-float:hover{transform:scale(1.1);box-shadow:0 8px 30px rgba(37,211,102,.6)}
+#admin-panel{position:fixed;top:0;left:0;width:100%;height:100%;z-index:2000;background:rgba(3,3,5,.98);backdrop-filter:blur(20px);overflow-y:auto;padding:2rem;display:none}
+#admin-panel.active{display:block}
+.admin-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:2rem}
+.admin-header h2{font-size:1.5rem}
+.admin-close{background:none;border:none;color:var(--text);font-size:1.5rem;cursor:pointer;width:40px;height:40px;border-radius:50%;transition:var(--transition)}
+.admin-close:hover{background:var(--surface)}
+.admin-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem;margin-bottom:2rem;padding:1.5rem;border-radius:var(--radius);background:var(--surface);border:1px solid var(--border)}
+.admin-table{width:100%;border-collapse:collapse;font-size:.9rem}
+.admin-table th,.admin-table td{padding:.8rem;text-align:left;border-bottom:1px solid var(--border)}
+.admin-table th{color:var(--text-dim);font-weight:600;font-size:.8rem;text-transform:uppercase;letter-spacing:.05em}
+.admin-table tr:hover{background:var(--surface-hover)}
+.admin-table button{padding:.3rem .7rem;border-radius:6px;border:none;font-size:.75rem;cursor:pointer;margin-right:.3rem}
+.admin-table .btn-edit{background:var(--accent-blue);color:#000}
+.admin-table .btn-delete{background:var(--accent-red);color:#fff}
+.admin-actions{display:flex;gap:1rem;margin-top:2rem;flex-wrap:wrap}
+@keyframes fadeInUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeInDown{from{opacity:0;transform:translateY(-20px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:768px){
+  .nav-links{display:none;position:absolute;top:70px;right:1rem;flex-direction:column;background:var(--bg-light);padding:1rem;border-radius:var(--radius);border:1px solid var(--border);box-shadow:0 20px 60px rgba(0,0,0,.6)}
+  .nav-links.open{display:flex}.menu-toggle{display:block}
+  .hero-buttons{flex-direction:column;align-items:center}.program-grid{grid-template-columns:1fr}
+  .stats-grid{grid-template-columns:1fr 1fr}.action-buttons{flex-direction:column}
+  section{padding:4rem 1.2rem}
+}
+@media(max-width:480px){.stats-grid{grid-template-columns:1fr}}
+</style>
+<base target="_blank">
+</head>
+<body>
+
+<nav id="navbar">
+  <div class="logo" id="logo-btn" title="Triple clic para Admin">ENCIP</div>
+  <ul class="nav-links" id="nav-links">
+    <li><a href="#hero">Inicio</a></li>
+    <li><a href="#programas">Programas</a></li>
+    <li><a href="#servicios">Servicios</a></li>
+    <li><a href="#solicitud">Informes</a></li>
+    <li><a href="#" class="nav-cta" onclick="event.preventDefault();openAdmin()">Admin</a></li>
+  </ul>
+  <button class="menu-toggle" id="menu-toggle" aria-label="Menu">☰</button>
+</nav>
+
+<section id="hero">
+  <video class="video-bg" autoplay muted loop playsinline preload="auto">
+    <source src="./hero_bg.mp4" type="video/mp4">
+  </video>
+  <div class="video-overlay"></div>
+  <div class="container">
+    <div class="hero-badge">Instituto Universitario</div>
+    <h1 class="hero-title glow-text-red">ENCIP<br><span>Formación que Conecta<br>con tu Futuro</span></h1>
+    <p class="hero-sub">Preparatoria, Licenciaturas, Ingenierías, Diplomados, Idiomas y más. Modalidades presencial, en línea y semiescolarizada.</p>
+    <div class="hero-buttons">
+      <a href="#programas" class="btn btn-primary">🎓 Explorar Programas</a>
+      <a href="#solicitud" class="btn btn-secondary">📩 Solicitar Informes</a>
+    </div>
+  </div>
+</section>
+
+<section id="stats">
+  <video class="video-bg" autoplay muted loop playsinline preload="auto" style="opacity:.4">
+    <source src="./network_bg.mp4" type="video/mp4">
+  </video>
+  <div class="video-overlay" style="background:linear-gradient(180deg,var(--bg) 0%,rgba(3,3,5,.8) 40%,rgba(3,3,5,.8) 60%,var(--bg) 100%)"></div>
+  <div class="container">
+    <div class="stats-grid">
+      <div class="stat-card"><div class="stat-number" data-target="28">0</div><div class="stat-label">Programas Académicos</div></div>
+      <div class="stat-card"><div class="stat-number" data-target="7">0</div><div class="stat-label">Modalidades Diferentes</div></div>
+      <div class="stat-card"><div class="stat-number" data-target="3">0</div><div class="stat-label">Niveles: Prepa, Lic, Ing</div></div>
+      <div class="stat-card"><div class="stat-number" data-target="8">0</div><div class="stat-label">Servicios Institucionales</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="programas">
+  <div class="container">
+    <div class="section-header">
+      <h2>Oferta Académica</h2>
+      <p>Selecciona una categoría y descubre los programas que tenemos para ti. Haz clic en "Seleccionar" para pedir informes.</p>
+    </div>
+    <div class="program-filters" id="program-filters">
+      <button class="filter-btn active" data-filter="Todos">Todos</button>
+      <button class="filter-btn" data-filter="Preparatoria">Preparatoria</button>
+      <button class="filter-btn" data-filter="Licenciaturas">Licenciaturas</button>
+      <button class="filter-btn" data-filter="Ingenierías">Ingenierías</button>
+      <button class="filter-btn" data-filter="Diplomados">Diplomados</button>
+      <button class="filter-btn" data-filter="Idiomas">Idiomas</button>
+      <button class="filter-btn" data-filter="Otros">Otros</button>
+    </div>
+    <div class="program-grid" id="program-grid"></div>
+  </div>
+</section>
+
+<section id="servicios">
+  <div class="container">
+    <div class="section-header">
+      <h2>Servicios Institucionales</h2>
+      <p>Además de tu formación académica, ponemos a tu disposición servicios para tu desarrollo profesional.</p>
+    </div>
+    <div class="servicios-grid" id="servicios-grid"></div>
+  </div>
+</section>
+
+<section id="solicitud">
+  <div class="container">
+    <div class="section-header">
+      <h2>Solicitud Inteligente</h2>
+      <p>Selecciona los programas de tu interés, elige qué información necesitas y genera tu solicitud automáticamente.</p>
+    </div>
+    <div class="solicitud-box">
+      <h3>📋 Tu Solicitud</h3>
+      <div class="form-group">
+        <label>Programas seleccionados (elígelos desde el catálogo arriba)</label>
+        <div class="programas-seleccionados" id="programas-seleccionados">
+          <span style="color:var(--text-dim);font-size:.85rem">Ningún programa seleccionado aún...</span>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>¿Qué información necesitas?</label>
+        <div style="display:flex;flex-wrap:wrap;gap:.5rem" id="info-checks">
+          <label style="display:flex;align-items:center;gap:.4rem;cursor:pointer;font-size:.9rem;color:var(--text-dim)"><input type="checkbox" value="Plan de estudios" class="info-check"> Plan de estudios</label>
+          <label style="display:flex;align-items:center;gap:.4rem;cursor:pointer;font-size:.9rem;color:var(--text-dim)"><input type="checkbox" value="Requisitos de inscripción" class="info-check"> Requisitos de inscripción</label>
+          <label style="display:flex;align-items:center;gap:.4rem;cursor:pointer;font-size:.9rem;color:var(--text-dim)"><input type="checkbox" value="Modalidades y horarios" class="info-check"> Modalidades y horarios</label>
+          <label style="display:flex;align-items:center;gap:.4rem;cursor:pointer;font-size:.9rem;color:var(--text-dim)"><input type="checkbox" value="Certificación y validez" class="info-check"> Certificación y validez</label>
+          <label style="display:flex;align-items:center;gap:.4rem;cursor:pointer;font-size:.9rem;color:var(--text-dim)"><input type="checkbox" value="Proceso de inscripción" class="info-check"> Proceso de inscripción</label>
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="sol-nombre">Tu nombre completo</label>
+        <input type="text" id="sol-nombre" placeholder="Ej. María Gálvez">
+      </div>
+      <div class="form-group">
+        <label for="sol-email">Correo electrónico</label>
+        <input type="email" id="sol-email" placeholder="tu@email.com">
+      </div>
+      <div class="form-group">
+        <label for="sol-whatsapp">Número de WhatsApp</label>
+        <input type="tel" id="sol-whatsapp" placeholder="Ej. 55 1234 5678">
+      </div>
+      <div class="form-group">
+        <label>Vista previa del mensaje</label>
+        <div class="preview-box" id="preview-box">Completa los datos para generar la vista previa...</div>
+      </div>
+      <div class="action-buttons">
+        <a href="#" class="btn btn-primary" id="btn-whatsapp" target="_blank">📱 Enviar por WhatsApp</a>
+        <a href="#" class="btn btn-secondary" id="btn-email" target="_blank">📧 Enviar por Email</a>
+        <button class="btn btn-secondary" id="btn-copy">📋 Copiar Mensaje</button>
+        <button class="btn btn-secondary" id="btn-pdf">📄 Descargar PDF</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="logo">ENCIP</div>
+    <p>Instituto Universitario ENCIP — Formando profesionistas con visión de futuro.</p>
+    <div class="social-links">
+      <a href="#" aria-label="Facebook">f</a>
+      <a href="#" aria-label="Instagram">i</a>
+      <a href="#" aria-label="TikTok">t</a>
+      <a href="#" aria-label="YouTube">y</a>
+    </div>
+    <p style="font-size:.8rem">&copy; 2026 Instituto Universitario ENCIP. Todos los derechos reservados.</p>
+  </div>
+</footer>
+
+<a href="https://wa.me/5638728525?text=Hola%2C%20me%20gustar%C3%ADa%20recibir%20informes%20sobre%20los%20programas%20del%20ENCIP" class="whatsapp-float" target="_blank" title="WhatsApp">💬</a>
+
+<div id="admin-panel">
+  <div class="container">
+    <div class="admin-header">
+      <h2>🔧 Panel de Administración ENCIP</h2>
+      <button class="admin-close" onclick="closeAdmin()">✕</button>
+    </div>
+    <p style="color:var(--text-dim);margin-bottom:1.5rem;font-size:.9rem">
+      Aquí puedes agregar, editar o eliminar programas. Los cambios se verán inmediatamente en el sitio. 
+      Al final, descarga el archivo HTML actualizado para subirlo a tu hosting.
+    </p>
+    <h3 style="margin-bottom:1rem;font-size:1.1rem">Agregar / Editar Programa</h3>
+    <div class="admin-form" id="admin-form">
+      <input type="hidden" id="edit-id" value="">
+      <div class="form-group">
+        <label>Nombre del programa</label>
+        <input type="text" id="admin-nombre" placeholder="Ej. Licenciatura en Derecho">
+      </div>
+      <div class="form-group">
+        <label>Categoría</label>
+        <select id="admin-categoria">
+          <option value="Preparatoria">Preparatoria</option>
+          <option value="Licenciaturas">Licenciaturas</option>
+          <option value="Ingenierías">Ingenierías</option>
+          <option value="Diplomados">Diplomados</option>
+          <option value="Idiomas">Idiomas</option>
+          <option value="Otros">Otros</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Modalidad</label>
+        <input type="text" id="admin-modalidad" placeholder="Ej. Presencial, En Línea...">
+      </div>
+      <div class="form-group" style="grid-column:1/-1">
+        <label>Descripción</label>
+        <textarea id="admin-descripcion" placeholder="Breve descripción del programa..."></textarea>
+      </div>
+    </div>
+    <div style="display:flex;gap:1rem;margin-bottom:2rem">
+      <button class="btn btn-primary" onclick="guardarPrograma()">💾 Guardar Programa</button>
+      <button class="btn btn-secondary" onclick="limpiarFormAdmin()">🔄 Limpiar</button>
+    </div>
+    <h3 style="margin-bottom:1rem;font-size:1.1rem">Programas Actuales</h3>
+    <div style="overflow-x:auto">
+      <table class="admin-table" id="admin-table">
+        <thead><tr><th>ID</th><th>Nombre</th><th>Categoría</th><th>Modalidad</th><th>Acciones</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <div class="admin-actions">
+      <button class="btn btn-primary" onclick="descargarHTML()">⬇️ Descargar HTML Actualizado</button>
+      <button class="btn btn-secondary" onclick="closeAdmin()">❌ Cerrar Panel</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// === INICIO DATOS ENCIP ===
+const PROGRAMAS_DB = [
+  {
+    "id": 1,
+    "nombre": "Preparatoria en 12 meses",
+    "categoria": "Preparatoria",
+    "modalidad": "Presencial",
+    "descripcion": "Termina tu bachillerato en solo 1 año con horarios flexibles y atención personalizada."
+  },
+  {
+    "id": 2,
+    "nombre": "Preparatoria en 18 meses",
+    "categoria": "Preparatoria",
+    "modalidad": "Presencial",
+    "descripcion": "Plan semiescolarizado diseñado para concluir en un año y medio."
+  },
+  {
+    "id": 3,
+    "nombre": "Preparatoria en 24 meses",
+    "categoria": "Preparatoria",
+    "modalidad": "Presencial",
+    "descripcion": "Plan tradicional de 2 años con clases regulares y seguimiento académico."
+  },
+  {
+    "id": 4,
+    "nombre": "Preparatoria en 4 meses",
+    "categoria": "Preparatoria",
+    "modalidad": "Intensivo",
+    "descripcion": "Plan acelerado intensivo para concluir en 4 meses."
+  },
+  {
+    "id": 5,
+    "nombre": "Preparatoria en Línea",
+    "categoria": "Preparatoria",
+    "modalidad": "En Línea",
+    "descripcion": "Estudia desde cualquier lugar con nuestra plataforma digital 24/7."
+  },
+  {
+    "id": 6,
+    "nombre": "Preparatoria Semiescolarizada",
+    "categoria": "Preparatoria",
+    "modalidad": "Semiescolarizada",
+    "descripcion": "Combina clases presenciales con actividades en línea."
+  },
+  {
+    "id": 7,
+    "nombre": "Preparatoria Abierta",
+    "categoria": "Preparatoria",
+    "modalidad": "Abierta",
+    "descripcion": "Avanza a tu propio ritmo con evaluaciones continuas y asesoría."
+  },
+  {
+    "id": 8,
+    "nombre": "Licenciatura en Derecho",
+    "categoria": "Licenciaturas",
+    "modalidad": "Presencial",
+    "descripcion": "Formación integral en ciencias jurídicas con enfoque práctico."
+  },
+  {
+    "id": 9,
+    "nombre": "Licenciatura en Psicología",
+    "categoria": "Licenciaturas",
+    "modalidad": "Presencial",
+    "descripcion": "Desarrolla competencias para el área clínica, educativa y organizacional."
+  },
+  {
+    "id": 10,
+    "nombre": "Licenciatura en Pedagogía",
+    "categoria": "Licenciaturas",
+    "modalidad": "Presencial",
+    "descripcion": "Prepara docentes con visión innovadora y herramientas pedagógicas actuales."
+  },
+  {
+    "id": 11,
+    "nombre": "Licenciatura en Administración de Empresas",
+    "categoria": "Licenciaturas",
+    "modalidad": "Presencial",
+    "descripcion": "Lidera organizaciones con herramientas de gestión moderna y emprendimiento."
+  },
+  {
+    "id": 12,
+    "nombre": "Licenciatura en Contaduría",
+    "categoria": "Licenciaturas",
+    "modalidad": "Presencial",
+    "descripcion": "Especialización en finanzas, auditoría, fiscal y normatividad."
+  },
+  {
+    "id": 13,
+    "nombre": "Licenciatura en Criminología",
+    "categoria": "Licenciaturas",
+    "modalidad": "Presencial",
+    "descripcion": "Análisis del fenómeno criminal, peritaje y prevención del delito."
+  },
+  {
+    "id": 14,
+    "nombre": "Licenciatura en Enfermería",
+    "categoria": "Licenciaturas",
+    "modalidad": "Presencial",
+    "descripcion": "Formación de profesionales de la salud con prácticas clínicas reales."
+  },
+  {
+    "id": 15,
+    "nombre": "Ingeniería en Sistemas",
+    "categoria": "Ingenierías",
+    "modalidad": "Presencial",
+    "descripcion": "Desarrollo de software, redes, bases de datos y ciberseguridad."
+  },
+  {
+    "id": 16,
+    "nombre": "Ingeniería Industrial",
+    "categoria": "Ingenierías",
+    "modalidad": "Presencial",
+    "descripcion": "Optimización de procesos productivos, calidad y logística."
+  },
+  {
+    "id": 17,
+    "nombre": "Diplomado en Administración",
+    "categoria": "Diplomados",
+    "modalidad": "Presencial",
+    "descripcion": "Especialización rápida en gestión empresarial con validez oficial."
+  },
+  {
+    "id": 18,
+    "nombre": "Diplomado en Diseño Gráfico",
+    "categoria": "Diplomados",
+    "modalidad": "Presencial",
+    "descripcion": "Herramientas creativas para el mundo digital e impresos."
+  },
+  {
+    "id": 19,
+    "nombre": "Diplomado en Informática",
+    "categoria": "Diplomados",
+    "modalidad": "Presencial",
+    "descripcion": "Fundamentos de computación, ofimática y redes básicas."
+  },
+  {
+    "id": 20,
+    "nombre": "Inglés A1 - A2",
+    "categoria": "Idiomas",
+    "modalidad": "Presencial",
+    "descripcion": "Nivel básico para comunicación cotidiana y académica."
+  },
+  {
+    "id": 21,
+    "nombre": "Inglés B2",
+    "categoria": "Idiomas",
+    "modalidad": "Presencial",
+    "descripcion": "Nivel intermedio-avanzado con certificación de competencia."
+  },
+  {
+    "id": 22,
+    "nombre": "Secundaria",
+    "categoria": "Otros",
+    "modalidad": "Presencial",
+    "descripcion": "Educación secundaria con planes actualizados y docentes calificados."
+  },
+  {
+    "id": 23,
+    "nombre": "CBKIDS",
+    "categoria": "Otros",
+    "modalidad": "Presencial",
+    "descripcion": "Programa educativo integral para niños en edad escolar."
+  },
+  {
+    "id": 24,
+    "nombre": "ASPEL",
+    "categoria": "Otros",
+    "modalidad": "Presencial",
+    "descripcion": "Capacitación en sistemas administrativos y contables."
+  },
+  {
+    "id": 25,
+    "nombre": "Curso de Administración de Negocios",
+    "categoria": "Otros",
+    "modalidad": "Presencial",
+    "descripcion": "Habilidades prácticas para emprendedores y dueños de negocio."
+  },
+  {
+    "id": 26,
+    "nombre": "Curso de Verano",
+    "categoria": "Otros",
+    "modalidad": "Presencial",
+    "descripcion": "Actividades educativas y recreativas durante temporada de verano."
+  },
+  {
+    "id": 27,
+    "nombre": "Nivelación - Enfermería",
+    "categoria": "Otros",
+    "modalidad": "Presencial",
+    "descripcion": "Curso de nivelación para aspirantes a la Licenciatura en Enfermería."
+  },
+  {
+    "id": 28,
+    "nombre": "Servicios Institucionales",
+    "categoria": "Otros",
+    "modalidad": "N/A",
+    "descripcion": "Certificaciones, constancias, titulación, revalidación y más trámites escolares."
+  }
+];
+const SERVICIOS_DB = [
+  {
+    "icon": "📜",
+    "titulo": "Certificación SEP",
+    "desc": "Obtén tu certificado con validez oficial de la Secretaría de Educación Pública."
+  },
+  {
+    "icon": "🎓",
+    "titulo": "Titulación",
+    "desc": "Trámites de titulación profesional para todas nuestras carreras."
+  },
+  {
+    "icon": "🔄",
+    "titulo": "Revalidación",
+    "desc": "Revalida hasta 12 materias y continúa tus estudios sin perder tiempo."
+  },
+  {
+    "icon": "🤝",
+    "titulo": "Servicio Social",
+    "desc": "Liberación y documentación de servicio social profesional."
+  },
+  {
+    "icon": "📄",
+    "titulo": "Constancias",
+    "desc": "Constancias de estudios, término, especiales y simples."
+  },
+  {
+    "icon": "🪪",
+    "titulo": "Credenciales",
+    "desc": "Expedición y reposición de credenciales estudiantiles."
+  },
+  {
+    "icon": "✅",
+    "titulo": "Examen por Competencias",
+    "desc": "Acredita conocimientos previos y avanza en tu plan de estudios."
+  },
+  {
+    "icon": "📋",
+    "titulo": "Gestoría",
+    "desc": "Apoyo en trámites escolares y administrativos institucionales."
+  }
+];
+// === FIN DATOS ENCIP ===
+
+let seleccionados = [];
+let editandoId = null;
+const $ = (s) => document.querySelector(s);
+const $$ = (s) => document.querySelectorAll(s);
+
+function renderProgramas(filtro){
+  filtro = filtro || 'Todos';
+  const grid = document.getElementById('program-grid');
+  grid.innerHTML = '';
+  const filtrados = filtro==='Todos' ? PROGRAMAS_DB : PROGRAMAS_DB.filter(function(p){return p.categoria===filtro;});
+  filtrados.forEach(function(p,i){
+    const card = document.createElement('div');
+    card.className = 'program-card';
+    card.style.transitionDelay = (i*50)+'ms';
+    const sel = seleccionados.find(function(s){return s.id===p.id;});
+    card.innerHTML = '<span class="cat-tag">'+p.categoria+'</span><h3>'+p.nombre+'</h3><p>'+p.descripcion+'</p><div class="meta"><span>🎓 '+p.modalidad+'</span><button class="select-btn '+(sel?'selected':'')+'" onclick="toggleSeleccion('+p.id+')">'+(sel?'✓ Seleccionado':'Seleccionar')+'</button></div>';
+    grid.appendChild(card);
+    setTimeout(function(){card.classList.add('visible');},50);
+  });
+}
+
+function renderServicios(){
+  const grid = document.getElementById('servicios-grid');
+  grid.innerHTML = '';
+  SERVICIOS_DB.forEach(function(s,i){
+    const card = document.createElement('div');
+    card.className = 'servicio-card';
+    card.style.transitionDelay = (i*80)+'ms';
+    card.innerHTML = '<span class="icon">'+s.icon+'</span><h3>'+s.titulo+'</h3><p>'+s.desc+'</p>';
+    grid.appendChild(card);
+    setTimeout(function(){card.classList.add('visible');},50);
+  });
+}
+
+document.querySelectorAll('.filter-btn').forEach(function(btn){
+  btn.addEventListener('click',function(){
+    document.querySelectorAll('.filter-btn').forEach(function(b){b.classList.remove('active');});
+    btn.classList.add('active');
+    renderProgramas(btn.dataset.filter);
+  });
+});
+
+function toggleSeleccion(id){
+  const idx = seleccionados.findIndex(function(s){return s.id===id;});
+  if(idx>=0){seleccionados.splice(idx,1);}
+  else{
+    const prog = PROGRAMAS_DB.find(function(p){return p.id===id;});
+    if(prog) seleccionados.push(prog);
+  }
+  renderProgramas(document.querySelector('.filter-btn.active').dataset.filter);
+  renderSeleccionados();
+  generarPreview();
+}
+
+function renderSeleccionados(){
+  const box = document.getElementById('programas-seleccionados');
+  if(seleccionados.length===0){
+    box.innerHTML = '<span style="color:var(--text-dim);font-size:.85rem">Ningún programa seleccionado aún...</span>';
+    return;
+  }
+  box.innerHTML = seleccionados.map(function(s){
+    return '<span class="chip">'+s.nombre+' <button onclick="toggleSeleccion('+s.id+')">×</button></span>';
+  }).join('');
+}
+
+function getDatosSolicitud(){
+  const nombre = document.getElementById('sol-nombre').value.trim();
+  const email = document.getElementById('sol-email').value.trim();
+  const whatsapp = document.getElementById('sol-whatsapp').value.trim();
+  const infos = Array.from(document.querySelectorAll('.info-check:checked')).map(function(c){return c.value;});
+  const progs = seleccionados.map(function(s){return s.nombre;});
+  return {nombre:nombre,email:email,whatsapp:whatsapp,infos:infos,progs:progs};
+}
+
+function generarPreview(){
+  const d = getDatosSolicitud();
+  if(d.progs.length===0){
+    document.getElementById('preview-box').textContent = 'Selecciona al menos un programa del catálogo para generar la solicitud...';
+    document.getElementById('btn-whatsapp').href='#';
+    document.getElementById('btn-email').href='#';
+    return;
+  }
+  var texto = 'Hola, soy '+(d.nombre||'[Tu nombre]')+'.\n\nMe interesa recibir información de los siguientes programas del ENCIP:\n';
+  d.progs.forEach(function(p){texto += '• '+p+'\n';});
+  texto += '\nInformación que necesito:\n';
+  if(d.infos.length){
+    d.infos.forEach(function(i){texto += '• '+i+'\n';});
+  }else{
+    texto += '• Información general\n';
+  }
+  texto += '\nMi correo es: '+(d.email||'[Tu email]')+'\nMi WhatsApp: '+(d.whatsapp||'[Tu número]')+'\n\nQuedo atento(a) a sus comentarios. ¡Gracias!';
+
+  document.getElementById('preview-box').textContent = texto;
+  var waNum = '5638728525';
+  document.getElementById('btn-whatsapp').href = 'https://wa.me/'+waNum+'?text='+encodeURIComponent(texto);
+  var asunto = encodeURIComponent('Solicitud de Informes - ENCIP');
+  document.getElementById('btn-email').href = 'mailto:mgalvez.encip@gmail.com?subject='+asunto+'&body='+encodeURIComponent(texto);
+}
+
+['input','change'].forEach(function(evt){
+  ['#sol-nombre','#sol-email','#sol-whatsapp'].forEach(function(sel){
+    document.querySelector(sel).addEventListener(evt,generarPreview);
+  });
+  document.querySelectorAll('.info-check').forEach(function(ch){ch.addEventListener(evt,generarPreview);});
+});
+
+document.getElementById('btn-copy').addEventListener('click',function(){
+  var txt = document.getElementById('preview-box').textContent;
+  if(!txt || txt.indexOf('Selecciona')>=0){alert('Primero selecciona programas');return;}
+  navigator.clipboard.writeText(txt).then(function(){
+    var btn = document.getElementById('btn-copy');
+    var orig = btn.textContent;
+    btn.textContent = '✅ Copiado!';
+    setTimeout(function(){btn.textContent=orig;},2000);
+  });
+});
+
+document.getElementById('btn-pdf').addEventListener('click',function(){
+  var txt = document.getElementById('preview-box').textContent;
+  if(!txt || txt.indexOf('Selecciona')>=0){alert('Primero selecciona programas');return;}
+  var d = getDatosSolicitud();
+  var contenido = 'SOLICITUD DE INFORMES - INSTITUTO UNIVERSITARIO ENCIP\n======================================================\n\n';
+  contenido += 'Nombre: '+(d.nombre||'No especificado')+'\n';
+  contenido += 'Email: '+(d.email||'No especificado')+'\n';
+  contenido += 'Fecha: '+new Date().toLocaleDateString('es-MX')+'\n\n';
+  contenido += 'PROGRAMAS DE INTERÉS:\n';
+  d.progs.forEach(function(p){contenido += '- '+p+'\n';});
+  if(!d.progs.length) contenido += 'Ninguno seleccionado\n';
+  contenido += '\nINFORMACIÓN SOLICITADA:\n';
+  if(d.infos.length){
+    d.infos.forEach(function(i){contenido += '- '+i+'\n';});
+  }else{
+    contenido += '- Información general\n';
+  }
+  contenido += '\nMENSAJE COMPLETO:\n'+txt+'\n\n---\nInstituto Universitario ENCIP\nWhatsApp: 56 3872 8525\nEmail: mgalvez.encip@gmail.com\n';
+  var blob = new Blob([contenido],{type:'text/plain'});
+  var url = URL.createObjectURL(blob);
+  var a = document.createElement('a');
+  a.href = url;
+  a.download = 'Solicitud_ENCIP_'+(d.nombre||'usuario').replace(/\s+/g,'_')+'.txt';
+  a.click();
+  URL.revokeObjectURL(url);
+});
+
+var observer = new IntersectionObserver(function(entries){
+  entries.forEach(function(e){if(e.isIntersecting){e.target.classList.add('visible');observer.unobserve(e.target);}});
+},{threshold:.15});
+
+function initObservers(){
+  document.querySelectorAll('.stat-card, .program-card, .servicio-card').forEach(function(el){observer.observe(el);});
+}
+
+window.addEventListener('scroll',function(){
+  if(window.scrollY>60) document.getElementById('navbar').classList.add('scrolled');
+  else document.getElementById('navbar').classList.remove('scrolled');
+});
+
+document.getElementById('menu-toggle').addEventListener('click',function(){
+  document.getElementById('nav-links').classList.toggle('open');
+});
+
+function openAdmin(){document.getElementById('admin-panel').classList.add('active');renderAdminTable();}
+function closeAdmin(){document.getElementById('admin-panel').classList.remove('active');}
+
+var clickCount=0;
+document.getElementById('logo-btn').addEventListener('click',function(){
+  clickCount++;
+  if(clickCount>=3){openAdmin();clickCount=0;}
+  setTimeout(function(){clickCount=0;},800);
+});
+
+function renderAdminTable(){
+  var tbody = document.querySelector('#admin-table tbody');
+  tbody.innerHTML = PROGRAMAS_DB.map(function(p){
+    return '<tr><td>'+p.id+'</td><td>'+p.nombre+'</td><td>'+p.categoria+'</td><td>'+p.modalidad+'</td><td><button class="btn-edit" onclick="editarPrograma('+p.id+')">Editar</button><button class="btn-delete" onclick="eliminarPrograma('+p.id+')">Eliminar</button></td></tr>';
+  }).join('');
+}
+
+function limpiarFormAdmin(){
+  document.getElementById('edit-id').value='';
+  document.getElementById('admin-nombre').value='';
+  document.getElementById('admin-categoria').value='Preparatoria';
+  document.getElementById('admin-modalidad').value='';
+  document.getElementById('admin-descripcion').value='';
+  editandoId=null;
+}
+
+function guardarPrograma(){
+  var nombre = document.getElementById('admin-nombre').value.trim();
+  var categoria = document.getElementById('admin-categoria').value;
+  var modalidad = document.getElementById('admin-modalidad').value.trim();
+  var descripcion = document.getElementById('admin-descripcion').value.trim();
+  if(!nombre||!modalidad||!descripcion){alert('Completa todos los campos');return;}
+  if(editandoId){
+    var p = PROGRAMAS_DB.find(function(x){return x.id===editandoId;});
+    if(p){p.nombre=nombre;p.categoria=categoria;p.modalidad=modalidad;p.descripcion=descripcion;}
+  }else{
+    var newId = Math.max.apply(null,PROGRAMAS_DB.map(function(p){return p.id;}))+1;
+    PROGRAMAS_DB.push({id:newId,nombre:nombre,categoria:categoria,modalidad:modalidad,descripcion:descripcion});
+  }
+  limpiarFormAdmin();
+  renderAdminTable();
+  renderProgramas(document.querySelector('.filter-btn.active').dataset.filter);
+  alert('Programa guardado. Recuerda descargar el HTML actualizado al final.');
+}
+
+function editarPrograma(id){
+  var p = PROGRAMAS_DB.find(function(x){return x.id===id;});
+  if(!p) return;
+  document.getElementById('edit-id').value=p.id;
+  document.getElementById('admin-nombre').value=p.nombre;
+  document.getElementById('admin-categoria').value=p.categoria;
+  document.getElementById('admin-modalidad').value=p.modalidad;
+  document.getElementById('admin-descripcion').value=p.descripcion;
+  editandoId=id;
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function eliminarPrograma(id){
+  if(!confirm('¿Eliminar este programa permanentemente?')) return;
+  var idx = PROGRAMAS_DB.findIndex(function(x){return x.id===id;});
+  if(idx>=0){PROGRAMAS_DB.splice(idx,1);}
+  renderAdminTable();
+  renderProgramas(document.querySelector('.filter-btn.active').dataset.filter);
+}
+
+function descargarHTML(){
+  var html = document.documentElement.outerHTML;
+  var inicio = '// === INICIO DATOS ENCIP ===';
+  var fin = '// === FIN DATOS ENCIP ===';
+  var idx1 = html.indexOf(inicio);
+  var idx2 = html.indexOf(fin);
+  if(idx1===-1||idx2===-1){
+    alert('No se pudo encontrar la sección de datos. Guarda manualmente.');
+    return;
+  }
+  var nuevoJSON = JSON.stringify(PROGRAMAS_DB,null,2);
+  var nuevaSeccion = inicio+'\nconst PROGRAMAS_DB = '+nuevoJSON+';\n\nconst SERVICIOS_DB = '+JSON.stringify(SERVICIOS_DB,null,2)+';\n'+fin;
+  html = html.substring(0,idx1) + nuevaSeccion + html.substring(idx2+fin.length);
+  if(html.indexOf('<!DOCTYPE')!==0) html='<!DOCTYPE html>\n'+html;
+  var blob = new Blob([html],{type:'text/html'});
+  var url = URL.createObjectURL(blob);
+  var a = document.createElement('a');
+  a.href = url;
+  a.download = 'encip_web_actualizado.html';
+  a.click();
+  URL.revokeObjectURL(url);
+  alert('✅ Archivo descargado: encip_web_actualizado.html\n\nSúbelo a tu hosting junto con los videos (hero_bg.mp4 y network_bg.mp4) en la misma carpeta.');
+}
+
+window.addEventListener('DOMContentLoaded',function(){
+  renderProgramas();
+  renderServicios();
+  initObservers();
+  generarPreview();
+  document.querySelectorAll('.stat-number').forEach(function(el){
+    var target = parseInt(el.dataset.target);
+    var current=0;
+    var inc = target/40;
+    var timer = setInterval(function(){
+      current+=inc;
+      if(current>=target){el.textContent=target+'+';clearInterval(timer);}
+      else el.textContent=Math.ceil(current);
+    },40);
+  });
+});
+</script>
+</body>
+</html>
